@@ -2,11 +2,11 @@
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title>Trabajo 3 - Fútbol</title>
+    <title>Trabajo 3 - Fútbol (Interactivo)</title>
     <style>
         body {
             font-family: Arial, sans-serif;
-            background-color: #F3E5F5; /* Morado pastel muy claro */
+            background-color: #F3E5F5;
             margin: 0;
             padding: 20px;
         }
@@ -19,37 +19,50 @@
             box-shadow: 0 0 10px #CE93D8;
         }
         h1 {
-            color: #7B1FA2; /* Morado oscuro */
+            color: #7B1FA2;
             text-align: center;
             border-bottom: 3px solid #BA68C8;
             padding-bottom: 10px;
         }
         h2 {
             color: #8E24AA;
-            margin-top: 30px;
-            font-size: 20px;
+            margin-top: 20px;
         }
-        .caja {
-            background-color: #F3E5F5;
-            border-left: 5px solid #BA68C8;
+        .form-group {
+            margin: 15px 0;
             padding: 15px;
-            margin: 10px 0;
+            background-color: #F3E5F5;
             border-radius: 5px;
+            border-left: 4px solid #BA68C8;
         }
-        ul {
-            list-style-type: none;
-            padding: 0;
-        }
-        li {
-            background-color: #EDE7F6;
-            margin: 5px 0;
-            padding: 10px;
-            border-radius: 5px;
+        label {
+            display: inline-block;
+            width: 120px;
             color: #4A148C;
+            font-weight: bold;
+        }
+        input, select {
+            padding: 8px;
+            border: 2px solid #CE93D8;
+            border-radius: 4px;
+            width: 200px;
+        }
+        button {
+            background-color: #7B1FA2;
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-top: 20px;
+        }
+        button:hover {
+            background-color: #5E35B1;
         }
         .footer {
             text-align: center;
-            margin-top: 40px;
+            margin-top: 30px;
             color: #7B1FA2;
             font-size: 14px;
         }
@@ -59,45 +72,177 @@
     <div class="container">
         <h1>⚽ Trabajo 3 - Construcción de Software II</h1>
         <p style="text-align: center; color: #8E24AA;">Estudiante: Juan David Ardila Jaramillo</p>
-
-        <!-- PUNTO 2: ListIterator -->
-        <h2>📋 Punto 2 - ListIterator (Stack de Jugadores)</h2>
-        <div class="caja">
-            <ul>
-                <li th:each="item : ${listaListIterator}" th:text="${item}"></li>
-            </ul>
-        </div>
-
-        <!-- PUNTO 2: Iterator -->
-        <h2>📋 Punto 2 - Iterator (Deque del Entrenador)</h2>
-        <div class="caja">
-            <ul>
-                <li th:each="item : ${listaIterator}" th:text="${item}"></li>
-            </ul>
-        </div>
-
-        <!-- PUNTO 3: Funcional NACIONAL -->
-        <h2>📋 Punto 3 - Jugadores de NACIONAL (Functional Programming)</h2>
-        <div class="caja">
-            <ul th:if="${jugadoresNacional.size() > 0}">
-                <li th:each="nombre : ${jugadoresNacional}" th:text="'Jugador: ' + ${nombre}"></li>
-            </ul>
-            <p th:if="${jugadoresNacional.size() == 0}" style="color: #8E24AA;">No hay jugadores de NACIONAL en esta lista</p>
-        </div>
-
-        <!-- PUNTO 4 y 5: Total Goles -->
-        <h2>⚽ Punto 4 y 5 - Total de Goles (Function + verTotalGoles)</h2>
-        <div class="caja" style="text-align: center;">
-            <p style="font-size: 18px; color: #4A148C;">
-                Jugador: <strong th:text="${nombreJugador}"></strong>
-            </p>
-            <p style="font-size: 24px; color: #7B1FA2;">
-                Total de Goles: <strong th:text="${totalGoles}"></strong>
-            </p>
-        </div>
-
+        
+        <form action="/crearJugadores" method="post">
+            <h2>📝 Ingrese 5 Jugadores</h2>
+            
+            <!-- Jugador 1 -->
+            <div class="form-group">
+                <h3>Jugador 1</h3>
+                <div>
+                    <label>Nombre:</label>
+                    <input type="text" name="nombre1" required placeholder="Ej: Juan">
+                </div>
+                <div>
+                    <label>Categoría:</label>
+                    <select name="categoria1" required>
+    <option value="">Seleccione...</option>
+    <option value="MENORES">MENORES</option>
+    <option value="JUNIOR">JUNIOR</option>
+    <option value="SEMIPROFESIONAL">SEMIPROFESIONAL</option>
+    <option value="PROFESIONAL">PROFESIONAL</option>
+</select>
+                </div>
+                <div>
+                    <label>Equipo:</label>
+                    <select name="equipo1" required>
+    <option value="">Seleccione...</option>
+    <option value="NACIONAL">NACIONAL</option>
+    <option value="MEDELLIN">MEDELLIN</option>
+    <option value="ENVIGADO">ENVIGADO</option>
+    <option value="MILLONARIOS">MILLONARIOS</option>
+    <option value="SANTAFE">SANTAFE</option>
+    <option value="AMERICA">AMERICA</option>
+    <option value="ONCE_CALDAS">ONCE_CALDAS</option>
+</select>
+                </div>
+            </div>
+            
+            <!-- Jugador 2 -->
+            <div class="form-group">
+                <h3>Jugador 2</h3>
+                <div>
+                    <label>Nombre:</label>
+                    <input type="text" name="nombre2" required>
+                </div>
+                <div>
+                    <label>Categoría:</label>
+                    <select name="categoria2" required>
+    <option value="">Seleccione...</option>
+    <option value="MENORES">MENORES</option>
+    <option value="JUNIOR">JUNIOR</option>
+    <option value="SEMIPROFESIONAL">SEMIPROFESIONAL</option>
+    <option value="PROFESIONAL">PROFESIONAL</option>
+</select>
+                </div>
+                <div>
+                    <label>Equipo:</label>
+                    <select name="equipo2" required>
+    <option value="">Seleccione...</option>
+    <option value="NACIONAL">NACIONAL</option>
+    <option value="MEDELLIN">MEDELLIN</option>
+    <option value="ENVIGADO">ENVIGADO</option>
+    <option value="MILLONARIOS">MILLONARIOS</option>
+    <option value="SANTAFE">SANTAFE</option>
+    <option value="AMERICA">AMERICA</option>
+    <option value="ONCE_CALDAS">ONCE_CALDAS</option>
+</select>
+                </div>
+            </div>
+            
+            <!-- Jugador 3 -->
+            <div class="form-group">
+                <h3>Jugador 3</h3>
+                <div>
+                    <label>Nombre:</label>
+                    <input type="text" name="nombre3" required>
+                </div>
+                <div>
+                    <label>Categoría:</label>
+                    <select name="categoria3" required>
+    <option value="">Seleccione...</option>
+    <option value="MENORES">MENORES</option>
+    <option value="JUNIOR">JUNIOR</option>
+    <option value="SEMIPROFESIONAL">SEMIPROFESIONAL</option>
+    <option value="PROFESIONAL">PROFESIONAL</option>
+</select>
+                </div>
+                <div>
+                    <label>Equipo:</label>
+                    <select name="equipo3" required>
+    <option value="">Seleccione...</option>
+    <option value="NACIONAL">NACIONAL</option>
+    <option value="MEDELLIN">MEDELLIN</option>
+    <option value="ENVIGADO">ENVIGADO</option>
+    <option value="MILLONARIOS">MILLONARIOS</option>
+    <option value="SANTAFE">SANTAFE</option>
+    <option value="AMERICA">AMERICA</option>
+    <option value="ONCE_CALDAS">ONCE_CALDAS</option>
+</select>
+                </div>
+            </div>
+            
+            <!-- Jugador 4 -->
+            <div class="form-group">
+                <h3>Jugador 4</h3>
+                <div>
+                    <label>Nombre:</label>
+                    <input type="text" name="nombre4" required>
+                </div>
+                <div>
+                    <label>Categoría:</label>
+                    <select name="categoria4" required>
+    <option value="">Seleccione...</option>
+    <option value="MENORES">MENORES</option>
+    <option value="JUNIOR">JUNIOR</option>
+    <option value="SEMIPROFESIONAL">SEMIPROFESIONAL</option>
+    <option value="PROFESIONAL">PROFESIONAL</option>
+</select>
+                </div>
+                <div>
+                    <label>Equipo:</label>
+                    <select name="equipo4" required>
+    <option value="">Seleccione...</option>
+    <option value="NACIONAL">NACIONAL</option>
+    <option value="MEDELLIN">MEDELLIN</option>
+    <option value="ENVIGADO">ENVIGADO</option>
+    <option value="MILLONARIOS">MILLONARIOS</option>
+    <option value="SANTAFE">SANTAFE</option>
+    <option value="AMERICA">AMERICA</option>
+    <option value="ONCE_CALDAS">ONCE_CALDAS</option>
+</select>
+                </div>
+            </div>
+            
+            <!-- Jugador 5 -->
+            <div class="form-group">
+                <h3>Jugador 5</h3>
+                <div>
+                    <label>Nombre:</label>
+                    <input type="text" name="nombre5" required>
+                </div>
+                <div>
+                    <label>Categoría:</label>
+                    <select name="categoria5" required>
+    <option value="">Seleccione...</option>
+    <option value="MENORES">MENORES</option>
+    <option value="JUNIOR">JUNIOR</option>
+    <option value="SEMIPROFESIONAL">SEMIPROFESIONAL</option>
+    <option value="PROFESIONAL">PROFESIONAL</option>
+</select>
+                </div>
+                <div>
+                    <label>Equipo:</label>
+                    <select name="equipo5" required>
+    <option value="">Seleccione...</option>
+    <option value="NACIONAL">NACIONAL</option>
+    <option value="MEDELLIN">MEDELLIN</option>
+    <option value="ENVIGADO">ENVIGADO</option>
+    <option value="MILLONARIOS">MILLONARIOS</option>
+    <option value="SANTAFE">SANTAFE</option>
+    <option value="AMERICA">AMERICA</option>
+    <option value="ONCE_CALDAS">ONCE_CALDAS</option>
+</select>
+                </div>
+            </div>
+            
+            <div style="text-align: center;">
+                <button type="submit"> Crear Equipo y Ver Resultados</button>
+            </div>
+        </form>
+        
         <div class="footer">
-            <p>💜 Trabajo desarrollado con Spring Boot + Thymeleaf</p>
+            <p> Trabajo desarrollado con Spring Boot, Thymeleaf, Qwen y Dios</p>
         </div>
     </div>
 </body>

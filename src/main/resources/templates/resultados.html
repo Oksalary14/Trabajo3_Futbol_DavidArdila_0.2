@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Resultados - Trabajo 3</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #F3E5F5;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background-color: #FFFFFF;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px #CE93D8;
+        }
+        h1 {
+            color: #7B1FA2;
+            text-align: center;
+        }
+        h2 {
+            color: #8E24AA;
+            margin-top: 25px;
+            border-bottom: 2px solid #BA68C8;
+            padding-bottom: 5px;
+        }
+        .caja {
+            background-color: #F3E5F5;
+            border-left: 5px solid #BA68C8;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 5px;
+        }
+        ul {
+            list-style-type: none;
+            padding: 0;
+        }
+        li {
+            background-color: #EDE7F6;
+            margin: 5px 0;
+            padding: 10px;
+            border-radius: 5px;
+            color: #4A148C;
+        }
+        .btn-volver {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 10px 20px;
+            background-color: #7B1FA2;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+        .btn-volver:hover {
+            background-color: #5E35B1;
+        }
+        .error {
+            background-color: #ffebee;
+            color: #c62828;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>✅ Resultados del Equipo</h1>
+        
+        <!-- Mensaje de error si hay -->
+        <div th:if="${error}" class="error" th:text="${error}"></div>
+        
+        <!-- PUNTO 2: ListIterator -->
+        <h2>📋 Punto 2 - ListIterator (Stack de Jugadores)</h2>
+        <div class="caja">
+            <ul>
+                <li th:each="item : ${listaListIterator}" th:text="${item}"></li>
+            </ul>
+        </div>
+        
+        <!-- PUNTO 2: Iterator -->
+        <h2>📋 Punto 2 - Iterator (Deque del Entrenador)</h2>
+        <div class="caja">
+            <ul>
+                <li th:each="item : ${listaIterator}" th:text="${item}"></li>
+            </ul>
+        </div>
+        
+        <!-- PUNTO 3: Funcional NACIONAL -->
+        <h2>📋 Punto 3 - Jugadores de NACIONAL (Functional Programming)</h2>
+        <div class="caja">
+            <ul th:if="${jugadoresNacional != null and !jugadoresNacional.empty}">
+                <li th:each="nombre : ${jugadoresNacional}" th:text="'Jugador: ' + ${nombre}"></li>
+            </ul>
+            <p th:if="${jugadoresNacional == null or jugadoresNacional.empty}" style="color: #8E24AA;">
+                No hay jugadores de NACIONAL en esta lista
+            </p>
+        </div>
+        
+        <!-- PUNTO 4 y 5: Total Goles -->
+        <h2>⚽ Punto 4 y 5 - Total de Goles (Function + verTotalGoles)</h2>
+        <div class="caja" style="text-align: center;">
+            <p style="font-size: 18px; color: #4A148C;">
+                Jugador: <strong th:text="${nombreJugador}"></strong>
+            </p>
+            <p style="font-size: 24px; color: #7B1FA2;">
+                Total de Goles: <strong th:text="${totalGoles}"></strong>
+            </p>
+        </div>
+        
+        <div style="text-align: center;">
+            <a href="/" class="btn-volver">← Volver al Formulario</a>
+        </div>
+    </div>
+</body>
+</html>
