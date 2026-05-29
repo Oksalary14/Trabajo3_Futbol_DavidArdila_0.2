@@ -2,118 +2,201 @@
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title>Resultados - Trabajo 3</title>
+    <title>Resultados Equipo</title>
     <style>
         body {
-            font-family: Arial, sans-serif;
-            background-color: #F3E5F5;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(180deg, #F8EEFF 0%, #EDE1F8 55%, #F6F0FA 100%);
             margin: 0;
-            padding: 20px;
+            padding: 24px;
+            color: #3F2B52;
         }
         .container {
-            max-width: 900px;
+            max-width: 960px;
             margin: 0 auto;
-            background-color: #FFFFFF;
-            padding: 30px;
-            border-radius: 10px;
-            box-shadow: 0 0 10px #CE93D8;
+            background-color: rgba(255,255,255,0.96);
+            padding: 36px;
+            border-radius: 22px;
+            box-shadow: 0 24px 60px rgba(123,31,162,0.12);
+            border: 1px solid rgba(187,134,252,0.25);
         }
         h1 {
-            color: #7B1FA2;
+            color: #5E35B1;
             text-align: center;
+            letter-spacing: 0.08em;
+            margin-bottom: 8px;
         }
         h2 {
-            color: #8E24AA;
-            margin-top: 25px;
-            border-bottom: 2px solid #BA68C8;
-            padding-bottom: 5px;
+            color: #7B1FA2;
+            margin-top: 32px;
+            margin-bottom: 16px;
+            font-size: 1.2rem;
+            letter-spacing: 0.04em;
+            border-bottom: 2px solid #CE93D8;
+            padding-bottom: 8px;
+        }
+        .intro {
+            text-align: center;
+            color: #6A1B9A;
+            margin-bottom: 28px;
+            font-size: 1rem;
         }
         .caja {
-            background-color: #F3E5F5;
-            border-left: 5px solid #BA68C8;
-            padding: 15px;
-            margin: 10px 0;
-            border-radius: 5px;
+            background-color: #FFFFFF;
+            border: 1px solid rgba(124,77,255,0.16);
+            padding: 22px;
+            margin: 16px 0;
+            border-radius: 18px;
+            box-shadow: inset 0 0 0 1px rgba(215,190,255,0.35);
         }
         ul {
             list-style-type: none;
             padding: 0;
+            margin: 0;
         }
         li {
-            background-color: #EDE7F6;
-            margin: 5px 0;
-            padding: 10px;
-            border-radius: 5px;
+            background-color: #F6EEFF;
+            margin: 12px 0;
+            padding: 18px 20px;
+            border-radius: 16px;
+            color: #4A148C;
+            box-shadow: 0 6px 16px rgba(120,75,162,0.08);
+            transition: transform 0.2s ease;
+        }
+        li:hover {
+            transform: translateY(-2px);
+        }
+        .detalle-jugador {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        .detalle-jugador span {
+            display: inline-block;
+            font-size: 0.94rem;
+            color: #5D3A7C;
+        }
+        .goles {
+            margin-top: 10px;
+            font-size: 0.96rem;
+            color: #3F2B52;
+        }
+        .valor {
+            font-weight: 700;
             color: #4A148C;
         }
         .btn-volver {
             display: inline-block;
-            margin-top: 20px;
-            padding: 10px 20px;
-            background-color: #7B1FA2;
+            margin-top: 26px;
+            padding: 12px 28px;
+            background: linear-gradient(135deg, #8E24AA, #7B1FA2);
             color: white;
             text-decoration: none;
-            border-radius: 5px;
+            border-radius: 999px;
+            letter-spacing: 0.03em;
+            box-shadow: 0 16px 30px rgba(123,31,162,0.22);
         }
         .btn-volver:hover {
-            background-color: #5E35B1;
+            background: linear-gradient(135deg, #7B1FA2, #5E35B1);
         }
         .error {
-            background-color: #ffebee;
-            color: #c62828;
-            padding: 15px;
-            border-radius: 5px;
+            background-color: #fdecea;
+            color: #8e2e2e;
+            padding: 18px;
+            border-radius: 14px;
             margin: 10px 0;
+            border: 1px solid #f4c2c2;
+        }
+        .resultado-card {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 20px;
+            align-items: center;
+        }
+        .resultado-card p {
+            margin: 0;
         }
     </style>
 </head>
 <body>
     <div class="container">
-        <h1>✅ Resultados del Equipo</h1>
+        <h1>Resultados del Equipo</h1>
+        <p class="intro">Visualiza los datos del los jugadores del club.</p>
         
-        <!-- Mensaje de error si hay -->
+       
         <div th:if="${error}" class="error" th:text="${error}"></div>
         
-        <!-- PUNTO 2: ListIterator -->
-        <h2>📋 Punto 2 - ListIterator (Stack de Jugadores)</h2>
+        
+        <h2>Stack de Jugadores</h2>
         <div class="caja">
             <ul>
-                <li th:each="item : ${listaListIterator}" th:text="${item}"></li>
+                <li th:each="item : ${listaListIterator}">
+                    <div class="detalle-jugador">
+                        <span th:text="${item}"></span>
+                    </div>
+                </li>
             </ul>
         </div>
         
-        <!-- PUNTO 2: Iterator -->
-        <h2>📋 Punto 2 - Iterator (Deque del Entrenador)</h2>
+        
+        <h2>Deque del Entrenador</h2>
         <div class="caja">
             <ul>
-                <li th:each="item : ${listaIterator}" th:text="${item}"></li>
+                <li th:each="item : ${listaIterator}">
+                    <div class="detalle-jugador">
+                        <span th:text="${item}"></span>
+                    </div>
+                </li>
             </ul>
         </div>
         
-        <!-- PUNTO 3: Funcional NACIONAL -->
-        <h2>📋 Punto 3 - Jugadores de NACIONAL (Functional Programming)</h2>
+        
+        <h2>Jugadores de NACIONAL</h2>
         <div class="caja">
             <ul th:if="${jugadoresNacional != null and !jugadoresNacional.empty}">
-                <li th:each="nombre : ${jugadoresNacional}" th:text="'Jugador: ' + ${nombre}"></li>
+                <li th:each="nombre : ${jugadoresNacional}">
+                    <div class="detalle-jugador">
+                        <span th:text="'Jugador: ' + ${nombre}"></span>
+                    </div>
+                </li>
             </ul>
             <p th:if="${jugadoresNacional == null or jugadoresNacional.empty}" style="color: #8E24AA;">
                 No hay jugadores de NACIONAL en esta lista
             </p>
         </div>
         
-        <!-- PUNTO 4 y 5: Total Goles -->
-        <h2>⚽ Punto 4 y 5 - Total de Goles (Function + verTotalGoles)</h2>
-        <div class="caja" style="text-align: center;">
-            <p style="font-size: 18px; color: #4A148C;">
-                Jugador: <strong th:text="${nombreJugador}"></strong>
-            </p>
-            <p style="font-size: 24px; color: #7B1FA2;">
-                Total de Goles: <strong th:text="${totalGoles}"></strong>
-            </p>
+        
+        <h2>Goles por Jugador de los últimos 5 partidos</h2>
+        <div class="caja">
+            <ul>
+                <li th:each="p : ${jugadoresStack}">
+                    <div class="detalle-jugador">
+                        <span><strong th:text="${p.nombre}"></strong></span>
+                        <span th:text="${p.categoria}"></span>
+                        <span th:text="${p.equipo}"></span>
+                    </div>
+                    <div class="goles">
+                        Goles: <span th:each="g : ${p.goles}" th:text="${g} + ' '"></span>
+                    </div>
+                </li>
+            </ul>
+        </div>
+        
+        <h2>Total de Goles</h2>
+        <div class="caja resultado-card">
+            <div>
+                <p style="margin-bottom: 10px; font-size: 1rem; color: #6A1B9A;">Jugador con mayor puntuación</p>
+                <p class="valor" th:text="${nombreJugador}"></p>
+            </div>
+            <div style="text-align: right;">
+                <p style="margin-bottom: 10px; font-size: 1rem; color: #6A1B9A;">Total de goles</p>
+                <p class="valor" th:text="${totalGoles}"></p>
+            </div>
         </div>
         
         <div style="text-align: center;">
-            <a href="/" class="btn-volver">← Volver al Formulario</a>
+            <a href="/" class="btn-volver">Volver al Formulario</a>
         </div>
     </div>
 </body>

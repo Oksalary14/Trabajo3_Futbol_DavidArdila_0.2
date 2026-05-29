@@ -47,53 +47,72 @@ public class FutbolControlador {
             @RequestParam("nombre5") String nombre5,
             @RequestParam("categoria5") String categoria5,
             @RequestParam("equipo5") String equipo5,
+            @RequestParam("entrenadorNombre") String entrenadorNombre,
+            @RequestParam("partidosGanados") int partidosGanados,
             Model model) {
         
         System.out.println("=== PROCESANDO FORMULARIO ===");
         
         try {
-            // Crear jugadores con CONSTRUCTOR (Punto 1)
+            
             Jugador j1 = new Jugador(nombre1, Categoria.valueOf(categoria1), Equipo.valueOf(equipo1));
             Jugador j2 = new Jugador(nombre2, Categoria.valueOf(categoria2), Equipo.valueOf(equipo2));
             Jugador j3 = new Jugador(nombre3, Categoria.valueOf(categoria3), Equipo.valueOf(equipo3));
             Jugador j4 = new Jugador(nombre4, Categoria.valueOf(categoria4), Equipo.valueOf(equipo4));
             Jugador j5 = new Jugador(nombre5, Categoria.valueOf(categoria5), Equipo.valueOf(equipo5));
             
-            // Agregar goles
-            j1.agregarGol(1); j1.agregarGol(0); j1.agregarGol(2); j1.agregarGol(1); j1.agregarGol(0);
-            j2.agregarGol(2); j2.agregarGol(1); j2.agregarGol(0); j2.agregarGol(0); j2.agregarGol(1);
-            j3.agregarGol(0); j3.agregarGol(0); j3.agregarGol(1); j3.agregarGol(2); j3.agregarGol(1);
-            j4.agregarGol(1); j4.agregarGol(1); j4.agregarGol(1); j4.agregarGol(0); j4.agregarGol(0);
-            j5.agregarGol(3); j5.agregarGol(0); j5.agregarGol(1); j5.agregarGol(1); j5.agregarGol(2);
             
-            // Stack de jugadores
-            Stack<Jugador> stackJugadores = new Stack<>();
-            stackJugadores.add(j1);
-            stackJugadores.add(j2);
-            stackJugadores.add(j3);
-            stackJugadores.add(j4);
-            stackJugadores.add(j5);
+            java.util.Random rnd = new java.util.Random();
+            for (int k = 0; k < 5; k++) { j1.agregarGol(rnd.nextInt(6) + 1); }
+            for (int k = 0; k < 5; k++) { j2.agregarGol(rnd.nextInt(6) + 1); }
+            for (int k = 0; k < 5; k++) { j3.agregarGol(rnd.nextInt(6) + 1); }
+            for (int k = 0; k < 5; k++) { j4.agregarGol(rnd.nextInt(6) + 1); }
+            for (int k = 0; k < 5; k++) { j5.agregarGol(rnd.nextInt(6) + 1); }
             
-            // Entrenador con CONSTRUCTOR (Punto 1)
-            Entrenador entrenador = new Entrenador("Profe Envigado", Categoria.JUNIOR, Equipo.ENVIGADO, 10);
+            
+            Stack<Jugador> jugadores = new Stack<>();
+            jugadores.add(j1);
+            jugadores.add(j2);
+            jugadores.add(j3);
+            jugadores.add(j4);
+            jugadores.add(j5);
+            
+            
+            Entrenador entrenador = new Entrenador(entrenadorNombre, Categoria.JUNIOR, Equipo.ENVIGADO, partidosGanados);
             entrenador.agregarJugador(j1);
             entrenador.agregarJugador(j2);
             entrenador.agregarJugador(j3);
             entrenador.agregarJugador(j4);
             entrenador.agregarJugador(j5);
             
-            // Punto 2
-            model.addAttribute("listaListIterator", servicio.mostrarConListIterator(stackJugadores));
+            
+            model.addAttribute("listaListIterator", servicio.mostrarConListIterator(jugadores));
             model.addAttribute("listaIterator", servicio.mostrarConIterator(entrenador));
+            model.addAttribute("jugadoresStack", jugadores);
             
             // Punto 3
-            List<String> nacionales = servicio.filtrarJugadoresNacional(stackJugadores);
+            List<String> nacionales = servicio.filtrarJugadoresNacional(jugadores);
             if (nacionales == null) nacionales = new ArrayList<>();
             model.addAttribute("jugadoresNacional", nacionales);
             
-            // Punto 4 y 5
-            model.addAttribute("totalGoles", servicio.obtenerTotalGolesJugador(j1));
-            model.addAttribute("nombreJugador", j1.getNombre());
+            
+            List<Jugador> lista = List.of(j1, j2, j3, j4, j5);
+            Jugador top = null;
+            int maxGoles = -1;
+            for (Jugador p : lista) {
+                int total = servicio.obtenerTotalGolesJugador(p);
+                if (total > maxGoles) {
+                    maxGoles = total;
+                    top = p;
+                }
+            }
+            if (top != null) {
+                model.addAttribute("totalGoles", maxGoles);
+                model.addAttribute("nombreJugador", top.getNombre());
+            } else {
+                model.addAttribute("totalGoles", 0);
+                model.addAttribute("nombreJugador", "-");
+            }
             
             System.out.println("=== REDIRECCIONANDO A RESULTADOS ===");
             return "resultados";
